@@ -199,8 +199,6 @@ Respond in this exact JSON format:
   ]
 
   try {
-    let content: string
-
     // Direct API call (user-provided keys)
     const { endpoint, headers, model } = getLLMConfig(settings)
     const res = await fetch(endpoint, {
@@ -216,7 +214,7 @@ Respond in this exact JSON format:
 
     if (!res.ok) throw new Error(`LLM API error: ${res.status}`)
     const data = await res.json()
-    content = data.choices?.[0]?.message?.content || ''
+    const content = data.choices?.[0]?.message?.content || ''
 
     // Parse JSON from response
     const jsonMatch = content.match(/\{[\s\S]*\}/)

@@ -32,7 +32,7 @@ export default function SettingsPage() {
   const [saved, setSaved] = useState(false)
 
   useEffect(() => {
-    setSettings(getSettings())
+    queueMicrotask(() => setSettings(getSettings()))
   }, [])
 
   const handleSave = () => {

@@ -1,4 +1,5 @@
 import { Market, Outcome } from '../types'
+import { KALSHI_ENDPOINTS } from './endpoints'
 
 export async function fetchKalshiMarkets(limit = 20, cursor?: string): Promise<{ markets: Market[]; cursor?: string }> {
   const params = new URLSearchParams({
@@ -6,7 +7,7 @@ export async function fetchKalshiMarkets(limit = 20, cursor?: string): Promise<{
   })
   if (cursor) params.set('cursor', cursor)
 
-  const res = await fetch(`/proxy/kalshi/events?${params}`)
+  const res = await fetch(`${KALSHI_ENDPOINTS.proxy}/events?${params}`)
   if (!res.ok) throw new Error(`Kalshi API error: ${res.status}`)
   const data = await res.json()
 

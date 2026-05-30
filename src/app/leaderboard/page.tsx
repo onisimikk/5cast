@@ -11,7 +11,7 @@ export default function LeaderboardPage() {
   const [simulations, setSimulations] = useState<SimulationResult[]>([])
 
   useEffect(() => {
-    setSimulations(getSavedSimulations())
+    queueMicrotask(() => setSimulations(getSavedSimulations()))
   }, [])
 
   const handleDelete = (id: string) => {

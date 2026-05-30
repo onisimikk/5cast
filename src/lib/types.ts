@@ -19,6 +19,7 @@ export interface Market {
   volume24h?: number
   liquidity?: number
   status: 'active' | 'closed' | 'resolved'
+  collateralSymbol?: 'pUSD'
   createdAt?: string
   endDate?: string
   slug?: string

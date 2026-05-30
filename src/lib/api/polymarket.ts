@@ -1,11 +1,12 @@
 import { Market, Outcome } from '../types'
+import { POLYMARKET_COLLATERAL_SYMBOL, POLYMARKET_ENDPOINTS } from './endpoints'
 
 export async function fetchPolymarketMarkets(limit = 20, offset = 0): Promise<Market[]> {
   const params = new URLSearchParams({
     active: 'true', closed: 'false', limit: String(limit),
     offset: String(offset), order: 'volume24hr', ascending: 'false',
   })
-  const res = await fetch(`/proxy/poly/events?${params}`)
+  const res = await fetch(`${POLYMARKET_ENDPOINTS.proxy}/events?${params}`)
   if (!res.ok) throw new Error(`Polymarket API error: ${res.status}`)
   const events = await res.json()
   if (!Array.isArray(events)) return []
@@ -59,6 +60,7 @@ export async function fetchPolymarketMarkets(limit = 20, offset = 0): Promise<Ma
       volume24h: event.volume24hr || 0,
       liquidity: event.liquidity || 0,
       status: 'active',
+      collateralSymbol: POLYMARKET_COLLATERAL_SYMBOL,
       createdAt: event.startDate,
       endDate: event.endDate,
       slug: event.slug,
